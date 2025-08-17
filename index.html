@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guess the Number</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: linear-gradient(to right, #2c3e50, #3498db);
+      color: white;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .game {
+      background: rgba(0,0,0,0.5);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px black;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      border: none;
+      border-radius: 6px;
+    }
+    button {
+      background: #27ae60;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2ecc71;
+    }
+  </style>
+</head>
+<body>
+  <div class="game">
+    <h1>🎯 Guess the Number 🎯</h1>
+    <p>Enter a number between 1 and 100</p>
+    <input type="number" id="guess" placeholder="Your guess">
+    <button onclick="checkGuess()">Check</button>
+    <p id="message"></p>
+  </div>
+
+  <script>
+    let secretNumber = Math.floor(Math.random() * 100) + 1;
+
+    function checkGuess() {
+      let guess = document.getElementById("guess").value;
+      let message = document.getElementById("message");
+
+      if (!guess) {
+        message.textContent = "⛔ Please enter a number!";
+        return;
+      }
+
+      if (guess == secretNumber) {
+        message.textContent = "🎉 Correct! You guessed the number!";
+      } else if (guess > secretNumber) {
+        message.textContent = "📉 Too high! Try again.";
+      } else {
+        message.textContent = "📈 Too low! Try again.";
+      }
+    }
+  </script>
+</body>
+</html>
